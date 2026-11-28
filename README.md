@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="perfil/capa-sepia.png">
-  <img src="perfil/capa-sepia.gif" width="1080" alt="Mateus Lima, desenvolvedor de software. Três quadros em tons sépia mostram uma bicicleta entrando em cena. Abaixo, ondas azuis e verdes distinguem as falas de duas vozes.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="perfil/capa-paleta.png">
+  <img src="perfil/capa-paleta.gif" width="1080" alt="Mateus Lima, desenvolvedor de software. Três quadros em azul e verde mostram uma bicicleta entrando em cena. Abaixo, ondas nas mesmas cores distinguem as falas de duas vozes.">
 </picture>
 
 Desenvolvo produtos SaaS e sistemas de IA que trabalham com imagens, vídeo, texto e voz. Gosto de partir de uma pergunta concreta: como encontrar uma foto quando só lembramos da cena? Como descobrir quem assumiu uma tarefa numa conversa? Meu trabalho vai da escolha dos modelos e da estrutura dos dados à interface e à operação do software em produção.
