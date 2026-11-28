@@ -1,6 +1,9 @@
-# Mateus Lima
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="perfil/capa.png">
+  <img src="perfil/capa.gif" width="1080" alt="Mateus Lima, desenvolvedor de software. Três quadros mostram uma bicicleta entrando em cena. Abaixo, uma onda sonora distingue as falas de duas vozes.">
+</picture>
 
-Sou desenvolvedor de software. Construo produtos SaaS e sistemas de IA que trabalham com texto, imagens, vídeo e voz. Gosto de acompanhar o produto de ponta a ponta, da escolha do modelo e da estrutura dos dados até a interface que alguém vai usar todos os dias.
+Desenvolvo produtos SaaS e sistemas de IA que trabalham com imagens, vídeo, texto e voz. Gosto de partir de uma pergunta concreta: como encontrar uma foto quando só lembramos da cena? Como descobrir quem assumiu uma tarefa numa conversa? Meu trabalho vai da escolha dos modelos e da estrutura dos dados à interface e à operação do software em produção.
 
 [Conheça meu portfólio](https://limateuseu.github.io/limateuseu/)
 
@@ -16,9 +19,4 @@ Desenvolvo plataformas de atendimento, integrações de CRM e fluxos de cobranç
 
 ### Voz em tempo real
 
-Construí sistemas que transcrevem conversas e identificam quem falou em cada trecho. Tenho experiência com ajuste fino de Whisper para reconhecimento de fala. No exemplo abaixo, duas vozes sintéticas alternam três falas. Quando a primeira volta para dizer “Eu acompanho”, a diarização permite ligar o compromisso à pessoa certa.
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="perfil/capa.png">
-  <img src="perfil/capa.gif" width="1080" alt="Onda de uma conversa sintética. A voz A pergunta, a voz B responde e a voz A volta para dizer “Eu acompanho”.">
-</picture>
+Construí sistemas de transcrição em tempo real e tenho experiência com ajuste fino de Whisper para reconhecimento de fala. Na capa, as duas vozes são sintéticas. A diarização liga o “Eu acompanho” à mesma voz que fez a pergunta no início da conversa.
