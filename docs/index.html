@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9ebe5">
+  <meta name="theme-color" content="#090b0e">
   <meta name="description" content="Portfólio de Mateus Lima. Desenvolvimento de software, IA aplicada, visão computacional, sistemas multimodais e produtos SaaS.">
   <title>Mateus Lima — Desenvolvimento de software e IA aplicada</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,36 +28,31 @@
       <div class="hero-art">
         <div class="screen">
           <canvas aria-hidden="true"></canvas>
-          <noscript><img src="sinal.png" alt=""></noscript>
+          <noscript><img src="campo-imagem.png" alt=""></noscript>
         </div>
-        <h1 id="nome">Mateus<br>Lima</h1>
+        <h1 id="nome">Mateus <em>Lima</em></h1>
+        <p class="signature">Desenvolvedor de software</p>
       </div>
 
       <aside class="hero-rail" aria-label="Apresentação">
         <div class="rail-intro">
-          <p class="eyebrow">Desenvolvedor de software</p>
           <p>IA aplicada, sistemas multimodais e produtos SaaS.</p>
         </div>
-        <dl>
-          <div><dt>Meios</dt><dd>Imagem, vídeo, texto e voz</dd></div>
-          <div><dt>Prática</dt><dd>Modelos, produto e operação</dd></div>
-          <div><dt>Stack</dt><dd>TypeScript, Python e PostgreSQL</dd></div>
-        </dl>
         <div class="study">
           <div>
             <p class="eyebrow">Visualização interativa</p>
-            <h2 id="study-title">Transcrição e diarização</h2>
-            <p id="study-story">Reconhecer as palavras e identificar quem falou cada trecho são problemas diferentes que precisam concordar no tempo.</p>
+            <h2 id="study-title">Busca <em>multimodal</em></h2>
+            <p id="study-story">CLIP permite representar uma descrição e as imagens no mesmo espaço, para ordenar um acervo pela proximidade com a consulta.</p>
           </div>
           <div class="controls" hidden>
             <div role="group" aria-label="Escolher representação">
-              <button type="button" data-mode="0" aria-pressed="true">Voz</button>
-              <button type="button" data-mode="1" aria-pressed="false">Imagem</button>
+              <button type="button" data-mode="1" aria-pressed="true">Imagem</button>
+              <button type="button" data-mode="0" aria-pressed="false">Voz</button>
               <button type="button" data-mode="2" aria-pressed="false">Dados</button>
             </div>
             <button id="motion" type="button" aria-label="Pausar animação" title="Pausar animação"><span aria-hidden="true">Ⅱ</span></button>
           </div>
-          <p id="visual-label" class="visual-label" aria-live="polite">Estudo de amplitude</p>
+          <p id="visual-label" class="visual-label" aria-live="polite">Campo de pixels sintético</p>
         </div>
       </aside>
     </section>
@@ -74,12 +69,10 @@
       </header>
 
       <article class="project shell">
-        <div class="project-visual search-visual" aria-hidden="true">
-          <p>buscar no acervo</p>
-          <strong>bicicleta encostada num muro</strong>
-          <div class="image-set"><i></i><i></i><i class="selected"></i><i></i><i></i><i></i></div>
-          <span>descrição e imagens no mesmo espaço semântico</span>
-        </div>
+        <figure class="photo-study">
+          <img class="bicycle-photo" src="bicicleta.webp" loading="lazy" alt="Bicicleta prateada apoiada em um muro de reboco escuro.">
+          <figcaption>Consulta · “bicicleta encostada num muro”</figcaption>
+        </figure>
         <div class="project-copy">
           <p class="eyebrow">Busca multimodal local</p>
           <h3>Encontrar uma imagem pela descrição.</h3>
@@ -89,10 +82,10 @@
       </article>
 
       <article class="project project-reverse shell">
-        <div class="project-visual sequence-visual" aria-hidden="true">
-          <div class="frames"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="timeline"><span>00:00</span><b></b><em>mudança</em><b></b><span>00:18</span></div>
-        </div>
+        <figure class="photo-study">
+          <img src="sequencia.webp" loading="lazy" alt="Três quadros mostram o muro vazio, a roda entrando em cena e a bicicleta inteira.">
+          <figcaption>Sequência ilustrativa · entrada em cena</figcaption>
+        </figure>
         <div class="project-copy">
           <p class="eyebrow">Imagem e vídeo</p>
           <h3>Classificar conteúdo e localizar mudanças no tempo.</h3>
@@ -103,8 +96,17 @@
 
       <article class="project shell">
         <div class="project-visual model-visual" aria-hidden="true">
-          <div class="model-core"><span>modelo</span><i></i></div>
-          <div class="model-path"><span>dados</span><b></b><span>ajuste</span><b></b><strong>uso</strong></div>
+          <svg viewBox="0 0 400 160" class="contours" fill="none" aria-hidden="true">
+            <defs><path id="contour" d="M12 90 C62 90 77 27 124 42 S173 135 218 112 S282 32 324 56 S369 88 388 73"/></defs>
+            <use href="#contour" stroke="#eee5d4" stroke-dasharray="2 5"/>
+            <use href="#contour" class="trace" style="--offset:-24px;--rest:-4.5px"/>
+            <use href="#contour" class="trace" style="--offset:-16px;--rest:-3px"/>
+            <use href="#contour" class="trace" style="--offset:-8px;--rest:-1.5px"/>
+            <use href="#contour" class="trace" style="--offset:8px;--rest:1.5px"/>
+            <use href="#contour" class="trace" style="--offset:16px;--rest:3px"/>
+            <use href="#contour" class="trace" style="--offset:24px;--rest:4.5px"/>
+          </svg>
+          <div class="model-path"><span>modelo base</span><b></b><strong>ajuste fino</strong></div>
         </div>
         <div class="project-copy">
           <p class="eyebrow">Adaptação de modelos</p>
@@ -116,7 +118,7 @@
 
       <article class="project project-reverse shell">
         <div class="project-visual product-visual" aria-label="Fluxo ilustrativo de uma plataforma SaaS">
-          <span>evento</span><i></i><span>integração</span><i></i><span>dados</span><i></i><strong>interface</strong>
+          <div class="event-flow"><span>Evento</span><i></i><span>Integração</span><i></i><span>Interface</span></div>
         </div>
         <div class="project-copy">
           <p class="eyebrow">SaaS e automação</p>

@@ -2,15 +2,41 @@ const canvas = document.querySelector("canvas");
 const context = canvas.getContext("2d");
 const controls = document.querySelector(".controls");
 const motionButton = document.querySelector("#motion");
-const labels = ["Estudo de amplitude", "Campo de pixels sintético", "Rede de dados sintética"];
+const labels = ["Linha do tempo das vozes A e B", "Campo de pixels sintético", "Rede de dados sintética"];
+const conversation = document.querySelector(".player audio");
+const turns = document.querySelectorAll(".turns li");
+const voiceSegments = timeDialogue([
+  { speaker: "Voz A", words: "Como você procura uma foto?" },
+  { speaker: "Voz B", words: "Eu descrevo o que lembro dela." },
+  { speaker: "Voz A", words: "Uma bicicleta encostada no muro?" },
+  { speaker: "Voz B", words: "Isso. Foi pra isso que fiz a busca." }
+]);
+
+function timeDialogue(lines) {
+  const wordsPerMinute = 162;
+  const charactersPerSecond = 14;
+  const orientSeconds = 0.30;
+  const speakerGap = 0.28;
+  let nextStart = 0;
+  return lines.map(({speaker, words}) => {
+    const spokenSeconds = words.trim().split(/\s+/).length * 60 / wordsPerMinute;
+    const readingSeconds = words.length / charactersPerSecond;
+    const pauses = (words.match(/[.!?]\s+/g) || []).length * 0.25;
+    const from = nextStart;
+    const to = from + Math.max(spokenSeconds, readingSeconds) + orientSeconds + pauses;
+    nextStart = to + speakerGap;
+    return {speaker, words, from, to};
+  });
+}
+let voiceTime = 0;
 const studyNotes = [
-  ["Transcrição e", "diarização", "Reconhecer as palavras e identificar quem falou cada trecho são problemas diferentes que precisam concordar no tempo."],
+  ["Quem falou", "quando?", "Duas pessoas conversam sobre a busca de fotos por descrição. Cada faixa reúne as falas de uma mesma pessoa."],
   ["Busca", "multimodal", "CLIP permite representar uma descrição e as imagens no mesmo espaço, para ordenar um acervo pela proximidade com a consulta."],
   ["Produtos", "conectados", "Em um SaaS, eventos, integrações, dados e interfaces precisam funcionar como partes do mesmo sistema."]
 ];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const tau = Math.PI * 2;
-let mode = 0;
+let mode = Number(controls.querySelector('[aria-pressed="true"]').dataset.mode);
 let paused = reducedMotion.matches;
 let visible = true;
 let frame = 0;
@@ -34,25 +60,44 @@ function path(points, color, width, fill) {
   context.stroke();
 }
 
-function voice(t) {
-  const rings = [];
-  for (let i = 0; i < 128; i++) {
-    const a = tau * i / 128;
-    const radius = 133 + 17 * Math.cos(3 * a - t);
-    const height = 41 * Math.sin(2 * a + t * .65) + 14 * Math.cos(4 * a);
-    const thickness = 39 + 10 * Math.sin(3 * a + t) + 6 * Math.cos(5 * a);
-    const points = [];
-    for (let j = 0; j <= 48; j++) {
-      const b = tau * j / 48;
-      const radial = radius + thickness * Math.cos(b);
-      points.push(project(radial * Math.cos(a), radial * Math.sin(a), height + thickness * Math.sin(b)));
+function voice() {
+  const halfWidth = Math.min(370, canvas.width / (2 * context.getTransform().a) - 10);
+  const startX = -halfWidth + 51;
+  const width = halfWidth - startX;
+  const end = voiceSegments[voiceSegments.length - 1].to;
+  const time = voiceTime % (end + 0.9);
+  context.font = "13px monospace";
+  for (const [index, speaker] of ["Voz A", "Voz B"].entries()) {
+    const y = -77 + index * 58;
+    context.fillStyle = "#c7cbca";
+    context.fillText(speaker, -halfWidth, y + 5);
+    context.fillStyle = "#343a3c";
+    context.fillRect(startX, y, width, 1);
+    for (const {speaker: owner, from, to, words} of voiceSegments) {
+      if (owner !== speaker) continue;
+      const active = time >= from && time < to;
+      context.globalAlpha = active ? 1 : 0.42;
+      context.fillStyle = index ? "#b8aca0" : "#a6bdc4";
+      context.fillRect(startX + width * from / end, y - 8, width * (to - from) / end, 16);
+      context.globalAlpha = 1;
+      if (active) {
+        context.save();
+        context.font = "16px sans-serif";
+        context.fillStyle = "#f2f2eb";
+        const offset = 4 * Math.min(1, (time - from) / 0.24);
+        const left = Math.min(startX + width * from / end, halfWidth - context.measureText(words).width);
+        context.fillText(words, left, y - 13 - offset);
+        context.restore();
+      }
     }
-    rings.push({ points, depth: Math.sin(a) * radius, light: (1 + Math.cos(a - .7)) / 2 });
   }
-  rings.sort((a, b) => a.depth - b.depth);
-  for (const ring of rings) {
-    path(ring.points, 'hsl(' + (229 - 18 * ring.light) + ' 99% ' + (58 + 18 * ring.light) + '%)', 1.25, 'rgba(28,56,146,.19)');
-  }
+  const x = startX + width * Math.min(1, time / end);
+  context.fillStyle = "#f2f2eb";
+  context.fillRect(x, -86, 1.5, 77);
+  context.fillText("0 s", startX, 14);
+  context.textAlign = "right";
+  context.fillText(end.toLocaleString("pt-BR", {maximumFractionDigits: 1}) + " s", halfWidth, 14);
+  context.textAlign = "left";
 }
 
 function imageField(t) {
@@ -62,7 +107,7 @@ function imageField(t) {
       const z = 48 * Math.cos(r * .31 - t) * Math.exp(-r / 18);
       const [px, py] = project(x * 8, y * 7, z);
       const size = 2.2 + (1 + Math.cos(r * .31 - t)) * 1.1;
-      context.fillStyle = 'hsl(' + (209 + r) + ' 95% ' + (61 + z * .34) + '%)';
+      context.fillStyle = 'hsl(198 8% ' + (64 + z * .48) + '%)';
       context.fillRect(px, py, size, size);
     }
   }
@@ -100,7 +145,11 @@ function draw() {
 
 function tick(time) {
   if (previousTime === null || time - previousTime >= 32) {
-    if (previousTime !== null) phase += Math.min(time - previousTime, 100) * .0004;
+    if (previousTime !== null) {
+      const elapsed = Math.min(time - previousTime, 100);
+      phase += elapsed * .0004;
+      if (mode === 0) voiceTime += elapsed / 1000;
+    }
     previousTime = time;
     draw();
   }
@@ -108,6 +157,7 @@ function tick(time) {
 }
 
 function syncPlayback() {
+  document.documentElement.classList.toggle("motion-paused", paused);
   cancelAnimationFrame(frame);
   previousTime = null;
   const label = paused ? "Animar visualização" : "Pausar animação";
@@ -133,6 +183,8 @@ if (context) {
   controls.querySelectorAll("[data-mode]").forEach(button => {
     button.addEventListener("click", () => {
       mode = Number(button.dataset.mode);
+      if (mode === 0) voiceTime = 0;
+      syncPlayback();
       const [title, emphasis, story] = studyNotes[mode];
       const italic = document.createElement("em");
       italic.textContent = emphasis;
@@ -151,8 +203,6 @@ if (context) {
   syncPlayback();
 }
 
-const conversation = document.querySelector(".player audio");
-const turns = document.querySelectorAll(".turns li");
 function highlightTurn() {
   for (const turn of turns) {
     const active = conversation.currentTime >= Number(turn.dataset.start)
@@ -161,6 +211,6 @@ function highlightTurn() {
     else turn.removeAttribute("aria-current");
   }
 }
-for (const event of ["timeupdate", "seeked", "play", "ended"]) {
+for (const event of ["timeupdate", "seeked", "play", "pause", "ended"]) {
   conversation.addEventListener(event, highlightTurn);
 }
