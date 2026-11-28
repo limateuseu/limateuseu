@@ -3,6 +3,11 @@ const context = canvas.getContext("2d");
 const controls = document.querySelector(".controls");
 const motionButton = document.querySelector("#motion");
 const labels = ["Estudo de amplitude", "Campo de pixels sintético", "Rede de dados sintética"];
+const studyNotes = [
+  ["Quem está", "falando?", "Uma transcrição traz as palavras. Os intervalos de fala permitem atribuir cada trecho à pessoa que o disse."],
+  ["Como encontrar", "uma imagem?", "Em uma busca local com CLIP, a descrição e as fotos são representadas no mesmo espaço. A proximidade ajuda a ordenar as imagens pela consulta."],
+  ["Como os dados", "circulam?", "Em um SaaS, uma integração de cobrança precisa chegar ao banco de dados e à tela de atendimento. Trabalho nas conexões entre essas etapas."]
+];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const tau = Math.PI * 2;
 let mode = 0;
@@ -128,6 +133,11 @@ if (context) {
   controls.querySelectorAll("[data-mode]").forEach(button => {
     button.addEventListener("click", () => {
       mode = Number(button.dataset.mode);
+      const [title, emphasis, story] = studyNotes[mode];
+      const italic = document.createElement("em");
+      italic.textContent = emphasis;
+      document.querySelector("#study-title").replaceChildren(title + " ", italic);
+      document.querySelector("#study-story").textContent = story;
       for (const option of controls.querySelectorAll("[data-mode]")) {
         option.setAttribute("aria-pressed", String(option === button));
       }
