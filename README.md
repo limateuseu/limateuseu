@@ -5,6 +5,8 @@
 
 Sou **Mateus Lima**, engenheiro de software orientado a produto. Trabalho com IA aplicada a voz e imagens e com a engenharia que leva esses recursos até a interface, as integrações e a operação de um SaaS.
 
+[Conheça meu portfólio](https://limateuseu.github.io/limateuseu/)
+
 ### Quem disse o quê?
 
 Uma transcrição pode acertar todas as palavras e ainda atribuir uma decisão à pessoa errada. Em sistemas de voz, trabalho com duas saídas que precisam concordar no tempo. A transcrição traz as palavras. A diarização indica os intervalos em que cada locutor fala.
