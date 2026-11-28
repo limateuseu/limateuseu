@@ -4,9 +4,9 @@ const controls = document.querySelector(".controls");
 const motionButton = document.querySelector("#motion");
 const labels = ["Estudo de amplitude", "Campo de pixels sintético", "Rede de dados sintética"];
 const studyNotes = [
-  ["Quem está", "falando?", "Uma transcrição traz as palavras. Os intervalos de fala permitem atribuir cada trecho à pessoa que o disse."],
-  ["Como encontrar", "uma imagem?", "Em uma busca local com CLIP, a descrição e as fotos são representadas no mesmo espaço. A proximidade ajuda a ordenar as imagens pela consulta."],
-  ["Como os dados", "circulam?", "Em um SaaS, uma integração de cobrança precisa chegar ao banco de dados e à tela de atendimento. Trabalho nas conexões entre essas etapas."]
+  ["Transcrição e", "diarização", "Reconhecer as palavras e identificar quem falou cada trecho são problemas diferentes que precisam concordar no tempo."],
+  ["Busca", "multimodal", "CLIP permite representar uma descrição e as imagens no mesmo espaço, para ordenar um acervo pela proximidade com a consulta."],
+  ["Produtos", "conectados", "Em um SaaS, eventos, integrações, dados e interfaces precisam funcionar como partes do mesmo sistema."]
 ];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const tau = Math.PI * 2;

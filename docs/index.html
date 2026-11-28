@@ -3,65 +3,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101218">
-  <meta name="description" content="Portfólio de Mateus Lima. IA aplicada, visão computacional em imagens e vídeos, sistemas multimodais e produtos SaaS.">
-  <title>Mateus Lima — IA aplicada e sistemas multimodais</title>
+  <meta name="theme-color" content="#e9ebe5">
+  <meta name="description" content="Portfólio de Mateus Lima. Desenvolvimento de software, IA aplicada, visão computacional, sistemas multimodais e produtos SaaS.">
+  <title>Mateus Lima — Desenvolvimento de software e IA aplicada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portfolio.css">
   <script src="portfolio.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <header class="masthead wrap">
-    <a class="wordmark" href="#conteudo" aria-label="Mateus Lima, apresentação"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Mateus Lima</a>
-    <nav aria-label="Navegação principal"><a href="#trabalho">Meu trabalho</a><a href="https://github.com/limateuseu">GitHub</a></nav>
+  <header class="topbar shell">
+    <a class="brand" href="#conteudo">Mateus Lima</a>
+    <nav aria-label="Navegação principal">
+      <a href="#trabalho">Trabalho</a>
+      <a href="#sobre">Sobre</a>
+      <a href="https://github.com/limateuseu">GitHub</a>
+    </nav>
   </header>
+
   <main id="conteudo">
-    <section class="hero wrap" aria-labelledby="nome">
-      <div class="intro">
-        <p class="eyebrow">Desenvolvedor de software</p>
-        <h1 id="nome">Mateus <em>Lima<span>.</span></em></h1>
-        <div class="byline"><p class="lede">Desenvolvo produtos SaaS e sistemas de IA que trabalham com imagens, vídeo, linguagem e voz.</p>
-        <a class="work-link" href="#trabalho">Explore meu trabalho</a></div>
+    <section class="hero shell" aria-labelledby="nome">
+      <div class="hero-art">
+        <div class="screen">
+          <canvas aria-hidden="true"></canvas>
+          <noscript><img src="sinal.png" alt=""></noscript>
+        </div>
+        <h1 id="nome">Mateus<br>Lima</h1>
       </div>
-      <figure class="instrument">
-        <div class="exhibit"><div class="exhibit-copy"><p class="eyebrow">Estudo interativo</p><h2 id="study-title">Quem está <em>falando?</em></h2><p id="study-story">Uma transcrição traz as palavras. Os intervalos de fala permitem atribuir cada trecho à pessoa que o disse.</p></div><div class="screen"><canvas aria-hidden="true"></canvas><noscript><img src="sinal.png" alt=""></noscript></div></div>
-        <figcaption>
-          <div class="readout"><span class="eyebrow">Estudo de sinal</span><span id="visual-label" aria-live="polite">Estudo de amplitude</span></div>
+
+      <aside class="hero-rail" aria-label="Apresentação">
+        <div class="rail-intro">
+          <p class="eyebrow">Desenvolvedor de software</p>
+          <p>IA aplicada, sistemas multimodais e produtos SaaS.</p>
+        </div>
+        <dl>
+          <div><dt>Meios</dt><dd>Imagem, vídeo, texto e voz</dd></div>
+          <div><dt>Prática</dt><dd>Modelos, produto e operação</dd></div>
+          <div><dt>Stack</dt><dd>TypeScript, Python e PostgreSQL</dd></div>
+        </dl>
+        <div class="study">
+          <div>
+            <p class="eyebrow">Visualização interativa</p>
+            <h2 id="study-title">Transcrição e diarização</h2>
+            <p id="study-story">Reconhecer as palavras e identificar quem falou cada trecho são problemas diferentes que precisam concordar no tempo.</p>
+          </div>
           <div class="controls" hidden>
-            <div role="group" aria-label="Escolher representação"><button type="button" data-mode="0" aria-pressed="true">Voz</button><button type="button" data-mode="1" aria-pressed="false">Imagem</button><button type="button" data-mode="2" aria-pressed="false">Dados</button></div>
+            <div role="group" aria-label="Escolher representação">
+              <button type="button" data-mode="0" aria-pressed="true">Voz</button>
+              <button type="button" data-mode="1" aria-pressed="false">Imagem</button>
+              <button type="button" data-mode="2" aria-pressed="false">Dados</button>
+            </div>
             <button id="motion" type="button" aria-label="Pausar animação" title="Pausar animação"><span aria-hidden="true">Ⅱ</span></button>
           </div>
-        </figcaption>
-      </figure>
-    </section>
-    <section id="trabalho" class="practice">
-      <div class="wrap">
-        <header class="practice-head"><p class="eyebrow">Áreas de atuação</p><h2>Do modelo <em>ao produto.</em></h2></header>
-        <div class="fields">
-          <article><div class="mini vision" aria-hidden="true"></div><h3>Visão computacional e IA multimodal</h3><p>Uma busca por “bicicleta encostada num muro” pode encontrar uma foto chamada IMG_2048.jpg. Uso CLIP para aproximar descrições e imagens em um acervo local. Também trabalho com classificação semântica de texto, imagem e vídeo.</p><p class="tools">CLIP · Python</p></article>
-          <article><div class="mini voice" aria-hidden="true"></div><h3>Ajuste de modelos</h3><p>Tenho experiência com fine-tuning de Stable Diffusion para geração de imagens e de Whisper para reconhecimento de fala. Em sistemas de voz, combino transcrição em tempo real e identificação de locutores.</p><p class="tools">Stable Diffusion · Whisper</p></article>
-          <article><div class="mini product" aria-hidden="true"></div><h3>Produtos SaaS</h3><p>Desenvolvo plataformas de atendimento, CRM, integrações e automações. Trabalho da modelagem dos dados à interface e acompanho o software em produção.</p><p class="tools">TypeScript · Next.js · PostgreSQL</p></article>
+          <p id="visual-label" class="visual-label" aria-live="polite">Estudo de amplitude</p>
         </div>
+      </aside>
+    </section>
+
+    <section id="sobre" class="about shell">
+      <p class="eyebrow">Sobre</p>
+      <p class="about-copy">Desenvolvo software orientado a produto. Trabalho com visão computacional em imagens e vídeos, processamento de voz, análise de texto, automação e plataformas SaaS — da escolha do modelo à interface e à operação em produção.</p>
+    </section>
+
+    <section id="trabalho" class="work">
+      <header class="work-head shell">
+        <p class="eyebrow">Trabalho selecionado</p>
+        <h2>Problemas, sistemas<br>e decisões de produto.</h2>
+      </header>
+
+      <article class="project shell">
+        <div class="project-visual search-visual" aria-hidden="true">
+          <p>buscar no acervo</p>
+          <strong>bicicleta encostada num muro</strong>
+          <div class="image-set"><i></i><i></i><i class="selected"></i><i></i><i></i><i></i></div>
+          <span>descrição e imagens no mesmo espaço semântico</span>
+        </div>
+        <div class="project-copy">
+          <p class="eyebrow">Busca multimodal local</p>
+          <h3>Encontrar uma imagem pela descrição.</h3>
+          <p>Uma foto chamada <code>IMG_2048.jpg</code> ainda pode aparecer quando a consulta descreve o que existe na cena. Uso CLIP para representar texto e imagens, comparar o acervo e ordenar os resultados por proximidade.</p>
+          <p class="tools">CLIP · Python · FastAPI · SQLite</p>
+        </div>
+      </article>
+
+      <article class="project project-reverse shell">
+        <div class="project-visual sequence-visual" aria-hidden="true">
+          <div class="frames"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="timeline"><span>00:00</span><b></b><em>mudança</em><b></b><span>00:18</span></div>
+        </div>
+        <div class="project-copy">
+          <p class="eyebrow">Imagem e vídeo</p>
+          <h3>Classificar conteúdo e localizar mudanças no tempo.</h3>
+          <p>Trabalho com classificação semântica de texto, imagem e vídeo. Em sequências, a informação também está na relação entre os quadros e no instante em que algo acontece.</p>
+          <p class="tools">Visão computacional · Classificação · Vídeo</p>
+        </div>
+      </article>
+
+      <article class="project shell">
+        <div class="project-visual model-visual" aria-hidden="true">
+          <div class="model-core"><span>modelo</span><i></i></div>
+          <div class="model-path"><span>dados</span><b></b><span>ajuste</span><b></b><strong>uso</strong></div>
+        </div>
+        <div class="project-copy">
+          <p class="eyebrow">Adaptação de modelos</p>
+          <h3>Aproximar o modelo do problema real.</h3>
+          <p>Tenho experiência com fine-tuning de Stable Diffusion para geração de imagens e de Whisper para reconhecimento de fala. O trabalho envolve dados, avaliação e o comportamento necessário no produto.</p>
+          <p class="tools">Stable Diffusion · Whisper · Python</p>
+        </div>
+      </article>
+
+      <article class="project project-reverse shell">
+        <div class="project-visual product-visual" aria-label="Fluxo ilustrativo de uma plataforma SaaS">
+          <span>evento</span><i></i><span>integração</span><i></i><span>dados</span><i></i><strong>interface</strong>
+        </div>
+        <div class="project-copy">
+          <p class="eyebrow">SaaS e automação</p>
+          <h3>Fazer o sistema funcionar além da demonstração.</h3>
+          <p>Desenvolvo plataformas de atendimento, CRM, integrações, cobrança e automações. Trabalho da modelagem dos dados à experiência da equipe e acompanho o software em produção.</p>
+          <p class="tools">TypeScript · Next.js · PostgreSQL</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="voice shell" aria-labelledby="voice-title">
+      <div class="voice-copy">
+        <p class="eyebrow">Experimento de voz</p>
+        <h2 id="voice-title">Quem assumiu a tarefa?</h2>
+        <p>Duas vozes sintéticas alternam três falas. A primeira volta no fim. A transcrição sincronizada mostra por que reconhecer palavras é apenas parte do problema.</p>
       </div>
-    </section>
-    <section id="vozes" class="case" aria-labelledby="case-title">
-      <div class="wrap case-layout">
-        <div>
-          <p class="eyebrow">Diarização</p>
-          <h2 id="case-title">De quem é <em>esse “eu”?</em></h2>
-          <p class="case-copy">Duas pessoas conversam. Uma delas diz “eu acompanho”. Ouça as duas vozes sintéticas e acompanhe o destaque na transcrição para descobrir quem assumiu a tarefa.</p>
-        </div>
-        <div class="player">
-          <ol class="turns" aria-label="Transcrição da conversa fictícia">
-            <li data-start="0" data-end="1.3619"><span>Voz A</span> O índice está pronto?</li>
-            <li data-start="1.5919" data-end="3.0557"><span>Voz B</span> Ainda falta um lote.</li>
-            <li data-start="3.2857" data-end="4.2929"><span>Voz A</span> Eu acompanho.</li>
-          </ol>
-          <audio controls preload="metadata" src="conversa.wav" aria-label="Ouvir a conversa sintética"></audio>
-        </div>
+      <div class="player">
+        <ol class="turns" aria-label="Transcrição da conversa fictícia">
+          <li data-start="0" data-end="1.3619"><span>Voz A</span> O índice está pronto?</li>
+          <li data-start="1.5919" data-end="3.0557"><span>Voz B</span> Ainda falta um lote.</li>
+          <li data-start="3.2857" data-end="4.2929"><span>Voz A</span> Eu acompanho.</li>
+        </ol>
+        <audio controls preload="metadata" src="conversa.wav" aria-label="Ouvir a conversa sintética"></audio>
+        <p class="audio-note">Áudio sintético · demonstração de diarização</p>
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>Mateus Lima</span><a href="https://github.com/limateuseu">GitHub · @limateuseu</a></footer>
+
+  <footer class="shell">
+    <p>Mateus Lima<br><span>Desenvolvimento de software e IA aplicada</span></p>
+    <a href="https://github.com/limateuseu">GitHub · @limateuseu</a>
+  </footer>
 </body>
 </html>
