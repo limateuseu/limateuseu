@@ -5,18 +5,10 @@
 
 Desenvolvedor de software. Construo produtos SaaS, automações e sistemas de IA que trabalham com imagem, vídeo, texto e voz.
 
+Já desenvolvi plataformas de atendimento e CRMs, da modelagem dos dados em PostgreSQL às telas que a equipe usa no dia a dia. Cuido também das integrações de cobrança e acompanho esses sistemas em produção. Nas aplicações web, trabalho com Next.js e TypeScript. Para escrever APIs, coletar dados na web e automatizar tarefas, uso Python.
+
+Trabalho com transcrição em tempo real e já fiz ajuste fino do Whisper para reconhecimento de fala. Na capa, usei duas vozes sintéticas para mostrar um detalhe da diarização. Quem diz “Eu acompanho” no fim é a mesma voz que perguntou “O índice está pronto?” no começo.
+
+Na parte de visão computacional, já usei CLIP para buscar imagens por descrição e fiz ajuste fino do Stable Diffusion para geração de imagens. Também desenvolvo classificadores que reconhecem assuntos em textos, imagens e vídeos.
+
 [Conheça meu portfólio](https://limateuseu.github.io/limateuseu/)
-
-### Visão computacional e busca multimodal
-
-Em um dos meus projetos, dá para encontrar uma foto no próprio computador descrevendo o que aparece nela. A consulta “bicicleta encostada num muro” pode recuperar até uma imagem chamada `IMG_2048.jpg`. Uso CLIP para representar a descrição e as imagens em um espaço comum e ordenar o acervo por semelhança.
-
-Também trabalho com classificação semântica de texto, imagem e vídeo. Na geração de imagens, tenho experiência com ajuste fino de Stable Diffusion.
-
-### Produtos SaaS e automação
-
-Desenvolvo plataformas de atendimento, integrações de CRM e fluxos de cobrança recorrente. Meu trabalho inclui modelar os dados, integrar serviços externos e construir as telas em que a equipe acompanha a operação. Uso TypeScript e Next.js nas aplicações, PostgreSQL na persistência e Python na coleta e no processamento de dados.
-
-### Voz em tempo real
-
-Construí sistemas de transcrição em tempo real e tenho experiência com ajuste fino de Whisper para reconhecimento de fala. Na capa, as duas vozes são sintéticas. A diarização liga o “Eu acompanho” à mesma voz que fez a pergunta no início da conversa.
