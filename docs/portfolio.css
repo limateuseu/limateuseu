@@ -123,6 +123,14 @@ dd { font-size: .86rem; line-height: 1.45; }
 audio { display: block; width: 100%; margin-top: 1.3rem; }
 .audio-note { margin-top: 1rem; color: #68736f; font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; }
 
+#study-story,
+.about-copy,
+.project-copy > p:not(.eyebrow, .tools),
+.voice-copy > p:last-child {
+  text-align: justify;
+  hyphens: auto;
+}
+
 footer { justify-content: space-between; gap: 2rem; padding-block: 2rem; border-top: 1px solid var(--line); }
 footer p { line-height: 1.5; }
 footer span { color: #65706c; font-size: .87rem; }
