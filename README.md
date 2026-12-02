@@ -5,10 +5,14 @@
 
 Desenvolvedor de software. Construo produtos SaaS, automações e sistemas de IA que trabalham com imagem, vídeo, texto e voz.
 
-Já desenvolvi plataformas de atendimento e CRMs, da modelagem dos dados em PostgreSQL às telas que a equipe usa no dia a dia. Cuido também das integrações de cobrança e acompanho esses sistemas em produção. Nas aplicações web, trabalho com Next.js e TypeScript. Para escrever APIs, coletar dados na web e automatizar tarefas, uso Python.
+Já desenvolvi plataformas de atendimento, CRMs e integrações de cobrança recorrente. Nesses produtos, atuei na arquitetura, na modelagem dos dados e na construção das APIs e interfaces. Também tenho experiência com manutenção e acompanhamento de sistemas em produção.
 
-Desenvolvi sistemas de transcrição em tempo real com diarização e identificação de locutores. Também fiz ajuste fino do Whisper para reconhecimento de fala. Na capa, usei duas vozes sintéticas para mostrar um detalhe da diarização. Quem diz “Eu acompanho” no fim é a mesma voz que perguntou “O índice está pronto?” no começo.
+Na área de voz, desenvolvi sistemas de transcrição em tempo real com diarização e identificação de locutores, detecção de assuntos e alertas automáticos. Tenho experiência com ajuste fino do Whisper para reconhecimento de fala.
 
-Na parte de visão computacional, já usei CLIP para buscar imagens por descrição e fiz ajuste fino do Stable Diffusion para geração de imagens. Também desenvolvo classificadores que reconhecem assuntos em textos, imagens e vídeos.
+Minha experiência com IA também inclui classificação semântica de texto, imagem e vídeo, busca de imagens por descrição e pipelines de processamento multimodal. Fiz ajuste fino do Stable Diffusion para geração de imagens.
+
+Em automação e coleta de dados, desenvolvi web scrapers em Python, APIs REST e fluxos que conectam diferentes sistemas. Também criei módulos para o Odoo.
+
+Trabalho com TypeScript, Next.js, Supabase, Vercel e shadcn/ui nas aplicações web, além de Python, PostgreSQL, Redis e Docker nos serviços de backend, automação e IA.
 
 [Conheça meu portfólio](https://limateuseu.github.io/limateuseu/)
