@@ -124,7 +124,6 @@ audio { display: block; width: 100%; margin-top: 1.3rem; }
 .audio-note { margin-top: 1rem; color: #68736f; font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; }
 
 #study-story,
-.about-copy,
 .project-copy > p:not(.eyebrow, .tools),
 .voice-copy > p:last-child {
   text-align: justify;
