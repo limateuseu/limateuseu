@@ -7,7 +7,7 @@ Desenvolvedor de software. Construo produtos SaaS, automações e sistemas de IA
 
 Já desenvolvi plataformas de atendimento e CRMs, da modelagem dos dados em PostgreSQL às telas que a equipe usa no dia a dia. Cuido também das integrações de cobrança e acompanho esses sistemas em produção. Nas aplicações web, trabalho com Next.js e TypeScript. Para escrever APIs, coletar dados na web e automatizar tarefas, uso Python.
 
-Trabalho com transcrição em tempo real e já fiz ajuste fino do Whisper para reconhecimento de fala. Na capa, usei duas vozes sintéticas para mostrar um detalhe da diarização. Quem diz “Eu acompanho” no fim é a mesma voz que perguntou “O índice está pronto?” no começo.
+Desenvolvi sistemas de transcrição em tempo real com diarização e identificação de locutores. Também fiz ajuste fino do Whisper para reconhecimento de fala. Na capa, usei duas vozes sintéticas para mostrar um detalhe da diarização. Quem diz “Eu acompanho” no fim é a mesma voz que perguntou “O índice está pronto?” no começo.
 
 Na parte de visão computacional, já usei CLIP para buscar imagens por descrição e fiz ajuste fino do Stable Diffusion para geração de imagens. Também desenvolvo classificadores que reconhecem assuntos em textos, imagens e vídeos.
 
